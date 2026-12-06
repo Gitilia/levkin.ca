@@ -454,9 +454,3 @@ h3 {
     display: none;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .phone video {
-    animation: none;
-  }
-}
