@@ -54,10 +54,8 @@
           poster="/ops/quote-sent-demo-poster.jpg"
           controls
           muted
-          loop
           playsinline
           preload="metadata"
-          data-autoplay
           aria-label="A quote for one hour and a part is priced, approved, then saved in QuickBooks and emailed."
         ></video>
         <figcaption>One hour and a part. You see the price, say yes, and it is saved and emailed.</figcaption>
@@ -100,10 +98,8 @@
             poster="/ops/customer-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="A new customer is drafted, approved, and saved to Jobber."
           ></video>
           <figcaption>A new customer from the driveway. Saved once you say yes.</figcaption>
@@ -114,10 +110,8 @@
             poster="/ops/report-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="The visit is described in a few words, the service report is written, and the PDF is attached to the Jobber job after approval."
           ></video>
           <figcaption>Say what you did. It writes the service report and attaches it to the job.</figcaption>
@@ -128,10 +122,8 @@
             poster="/ops/history-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="Asked what was done at a customer's house last time, it lists the last visit and the work."
           ></video>
           <figcaption>At the door: what did we do here last time?</figcaption>
@@ -142,10 +134,8 @@
             poster="/ops/fitin-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="Open afternoon slots are listed, one is recommended, and a booking draft waits for approval."
           ></video>
           <figcaption>Fit someone in. It finds open slots and drafts the booking until you say yes.</figcaption>
@@ -156,10 +146,8 @@
             poster="/ops/photos-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="Two photos from the visit are attached to the Jobber job after a yes."
           ></video>
           <figcaption>Photos from the visit, onto the job.</figcaption>
@@ -170,10 +158,8 @@
             poster="/ops/payment-demo-poster.jpg"
             controls
             muted
-            loop
             playsinline
-            preload="none"
-            data-autoplay
+            preload="metadata"
             aria-label="An Interac e-transfer is drafted against an invoice. Nothing is recorded until you say yes."
           ></video>
           <figcaption>An e-transfer against the invoice. Recorded once you say yes.</figcaption>
@@ -267,70 +253,5 @@
   <div class="book-bar">
     <a class="btn btn--primary" href="https://cal.levkin.ca/ilia/consult" rel="noopener noreferrer" data-umami-event="Book call" data-umami-event-position="phone bar">Book a 15-minute call</a>
   </div>
-
-  <script>
-    (() => {
-      const videos = Array.from(document.querySelectorAll('video[data-autoplay]'));
-      if (!videos.length) return;
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (reduceMotion && reduceMotion.matches) return;
-
-      const userPaused = new WeakSet();
-      for (const v of videos) {
-        v.addEventListener('pause', () => {
-          if (v.dataset.autoPaused) {
-            delete v.dataset.autoPaused;
-          } else {
-            userPaused.add(v);
-          }
-        });
-        v.addEventListener('play', () => {
-          userPaused.delete(v);
-          delete v.dataset.autoPaused;
-        });
-      }
-
-      const playIfAllowed = (v) => {
-        if (userPaused.has(v)) return;
-        delete v.dataset.autoPaused;
-        const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      };
-
-      const pauseAuto = (v) => {
-        if (v.paused) return;
-        v.dataset.autoPaused = '1';
-        v.pause();
-      };
-
-      let io = null;
-      if ('IntersectionObserver' in window) {
-        io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                playIfAllowed(entry.target);
-              } else {
-                pauseAuto(entry.target);
-              }
-            }
-          },
-          { threshold: 0.25 }
-        );
-        videos.forEach((v) => io.observe(v));
-      } else {
-        playIfAllowed(videos[0]);
-      }
-
-      if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
-        reduceMotion.addEventListener('change', (e) => {
-          if (e.matches) {
-            if (io) io.disconnect();
-            videos.forEach(pauseAuto);
-          }
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
