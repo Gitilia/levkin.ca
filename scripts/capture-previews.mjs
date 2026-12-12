@@ -13,6 +13,7 @@ mkdirSync(out, { recursive: true });
 
 const shots = [
   ['spec', `${base}/spec/`],
+  ['ops', 'https://ops.levkin.ca'],
   ['auto', 'https://auto.levkin.ca'],
   ['caseware', 'https://caseware.levkin.ca'],
   ['iliadobkin', 'https://iliadobkin.com'],
