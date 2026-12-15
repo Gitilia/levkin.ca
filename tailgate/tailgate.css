@@ -22,7 +22,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:not([data-theme="light"]) {
     color-scheme: dark;
     --paper: #14251b;
     --sheet: #1b2f24;
@@ -41,6 +41,27 @@
     --close-btn: #d99e3d;
     --close-btn-ink: #14251b;
   }
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #14251b;
+    --sheet: #1b2f24;
+    --panel: #223a2d;
+    --ink: #f9ecd6;
+    --heading: #f9ecd6;
+    --muted: #bcc6bb;
+    --rule: #2f4a3b;
+    --link: #e8b55c;
+    --link-hover: #f3cc85;
+    --accent: #d99e3d;
+    --accent-ink: #14251b;
+    --focus: #e8b55c;
+    --close-bg: #224e3c;
+    --close-ink: #f9ecd6;
+    --close-btn: #d99e3d;
+    --close-btn-ink: #14251b;
+
 }
 
 * {
@@ -113,9 +134,62 @@ a:hover {
   width: auto;
 }
 
+.brand img.theme-dark,
+.hero-truck img.theme-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .brand img.theme-light,
+  html:not([data-theme="light"]) .hero-truck img.theme-light {
+    display: none;
+  }
+
+  html:not([data-theme="light"]) .brand img.theme-dark,
+  html:not([data-theme="light"]) .hero-truck img.theme-dark {
+    display: block;
+  }
+}
+
+html[data-theme="light"] .brand img.theme-dark,
+html[data-theme="light"] .hero-truck img.theme-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .brand img.theme-light,
+html[data-theme="dark"] .hero-truck img.theme-light {
+  display: none;
+}
+
+html[data-theme="dark"] .brand img.theme-dark,
+html[data-theme="dark"] .hero-truck img.theme-dark {
+  display: block;
+}
+
 .brand span {
   font: 800 26px/1 var(--sans);
   letter-spacing: -0.02em;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-switch {
+  font: 600 15px/1 var(--sans);
+  color: var(--heading);
+  background: transparent;
+  border: 2px solid var(--heading);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.theme-switch:hover {
+  background: var(--heading);
+  color: var(--paper);
 }
 
 .top-cta {
