@@ -248,6 +248,18 @@ h3 {
   padding: 24px 0 56px;
 }
 
+.variant-a {
+  display: none;
+}
+
+html[data-variant="a"] .variant-a {
+  display: block;
+}
+
+html[data-variant="a"] .variant-b {
+  display: none;
+}
+
 .hero-truck img {
   display: block;
   width: min(100%, 440px);

@@ -31,6 +31,16 @@
         document.documentElement.setAttribute("data-theme", savedTheme);
       }
     } catch (e) {}
+    (function () {
+      var variant = null;
+      var match = /[?&]v=(a|b)\b/.exec(location.search);
+      if (match) variant = match[1];
+      try {
+        if (variant) localStorage.setItem("tailgate-variant", variant);
+        else variant = localStorage.getItem("tailgate-variant");
+      } catch (e) {}
+      document.documentElement.setAttribute("data-variant", variant === "a" ? "a" : "b");
+    })();
   </script>
   <link rel="stylesheet" href="/tailgate/tailgate.css" />
 </head>
@@ -56,11 +66,20 @@
           <img class="theme-light" src="/tailgate/brand/pickup.svg" alt="A pickup truck whose lowered tailgate is a gator's tail" width="1119" height="281" />
           <img class="theme-dark" src="/tailgate/brand/pickup-dark.svg" alt="" width="1119" height="281" />
         </div>
-        <p class="eyebrow">Your field app and your books, from your phone</p>
-        <h1>Run the office from the truck.</h1>
-        <p class="lede">
-          Quotes, the schedule, and who owes you. No one has to learn your field app. You just ask in the chat app you already use, and it works in the accounts you already have.
-        </p>
+        <div class="variant-a">
+          <p class="eyebrow">Quotes from your phone</p>
+          <h1>Quotes from the driveway.</h1>
+          <p class="lede">
+            Say the job the way you would to the office. It prices it from your own rates, you check the total, and it goes out from QuickBooks. No more writing quotes at night.
+          </p>
+        </div>
+        <div class="variant-b">
+          <p class="eyebrow">Your field app and your books, from your phone</p>
+          <h1>Run the office from the truck.</h1>
+          <p class="lede">
+            Quotes, the schedule, and who owes you. Ask in the chat app you already use, and it works in the software you already run: Jobber, Housecall Pro, ServiceTitan, QuickBooks, or Xero.
+          </p>
+        </div>
         <p class="lede strong">Nothing is saved until you say yes.</p>
         <div class="actions">
           <a class="btn btn--primary" href="https://cal.levkin.ca/ilia/consult" rel="noopener noreferrer" data-umami-event="Book call" data-umami-event-position="hero">Book a 15-minute call</a>
@@ -292,6 +311,23 @@
       });
       query.addEventListener("change", paint);
       paint();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var variant = document.documentElement.getAttribute("data-variant") || "b";
+      document.querySelectorAll("[data-umami-event]").forEach(function (el) {
+        el.setAttribute("data-umami-event-variant", variant);
+      });
+      var tries = 0;
+      (function report() {
+        if (window.umami && typeof window.umami.track === "function") {
+          window.umami.track("Tailgate variant", { variant: variant });
+        } else if (tries++ < 20) {
+          setTimeout(report, 250);
+        }
+      })();
     })();
   </script>
 
