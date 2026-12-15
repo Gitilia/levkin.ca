@@ -1,35 +1,45 @@
+/* Tailgate brand: gator green, gold, cream. Gold is decoration only; it fails contrast as text on cream. */
 :root {
   color-scheme: light;
-  --paper: #f0ede8;
-  --sheet: #fffffe;
-  --panel: #f5f3ef;
-  --ink: #1a1a18;
-  --muted: #4a4844;
-  --rule: #c8c2b8;
-  --link: #0b4a75;
-  --link-hover: #083558;
-  --accent: #0b4a75;
-  --accent-ink: #fffffe;
-  --focus: #0b4a75;
-  --serif: "Literata", Georgia, serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --paper: #f8ecd6;
+  --sheet: #fffaf0;
+  --panel: #f3e4c8;
+  --ink: #1b2a22;
+  --heading: #224e3c;
+  --muted: #4f5a52;
+  --rule: #e2d1b2;
+  --link: #224e3c;
+  --link-hover: #163628;
+  --accent: #224e3c;
+  --accent-ink: #f8ecd6;
+  --gold: #d99e3d;
+  --focus: #224e3c;
+  --close-bg: #224e3c;
+  --close-ink: #f8ecd6;
+  --close-btn: #d99e3d;
+  --close-btn-ink: #14251b;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #121211;
-    --sheet: #1c1c1a;
-    --panel: #242422;
-    --ink: #f0eeea;
-    --muted: #b8b4ac;
-    --rule: #3d3b38;
-    --link: #8ec8f0;
-    --link-hover: #b8e0ff;
-    --accent: #8ec8f0;
-    --accent-ink: #121211;
-    --focus: #8ec8f0;
+    --paper: #14251b;
+    --sheet: #1b2f24;
+    --panel: #223a2d;
+    --ink: #f9ecd6;
+    --heading: #f9ecd6;
+    --muted: #bcc6bb;
+    --rule: #2f4a3b;
+    --link: #e8b55c;
+    --link-hover: #f3cc85;
+    --accent: #d99e3d;
+    --accent-ink: #14251b;
+    --focus: #e8b55c;
+    --close-bg: #224e3c;
+    --close-ink: #f9ecd6;
+    --close-btn: #d99e3d;
+    --close-btn-ink: #14251b;
   }
 }
 
@@ -85,20 +95,31 @@ a:hover {
   padding: 18px 20px;
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--heading);
+}
+
 .brand img {
   display: block;
-  height: 24px;
+  height: 40px;
   width: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  .brand img {
-    filter: invert(1);
-  }
+.brand span {
+  font: 800 26px/1 var(--sans);
+  letter-spacing: -0.02em;
 }
 
 .top-cta {
-  font: 500 14px/1 var(--mono);
+  font: 600 15px/1 var(--sans);
   text-decoration: none;
 }
 
@@ -111,9 +132,15 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--sans);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+
+h3 {
+  font-weight: 700;
 }
 
 h1 {
@@ -132,9 +159,9 @@ h3 {
 }
 
 .eyebrow {
-  font: 500 13px/1.4 var(--mono);
+  font: 600 13px/1.4 var(--sans);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   color: var(--muted);
   margin: 0;
 }
@@ -144,7 +171,14 @@ h3 {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 48px;
   align-items: center;
-  padding: 32px 0 56px;
+  padding: 24px 0 56px;
+}
+
+.hero-truck img {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  margin: 0 0 28px -6px;
 }
 
 .lede {
@@ -167,10 +201,10 @@ h3 {
 
 .btn {
   display: inline-block;
-  padding: 12px 18px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  color: var(--ink);
+  padding: 12px 20px;
+  border: 2px solid var(--heading);
+  border-radius: 999px;
+  color: var(--heading);
   text-decoration: none;
   font-weight: 600;
 }
@@ -223,7 +257,7 @@ h3 {
   gap: 1px;
   background: var(--rule);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -244,11 +278,14 @@ h3 {
 }
 
 .kicker {
-  font: 500 12px/1 var(--mono);
-  letter-spacing: 0.08em;
+  display: inline-block;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--heading);
   margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--gold);
 }
 
 .clips {
@@ -280,7 +317,7 @@ h3 {
   align-items: start;
   background: var(--sheet);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 28px 28px 16px;
 }
 
@@ -301,8 +338,8 @@ h3 {
 
 .shop li strong {
   display: block;
-  font: 500 13px/1.3 var(--mono);
-  letter-spacing: 0.02em;
+  font: 700 15px/1.3 var(--sans);
+  color: var(--heading);
   margin-bottom: 4px;
 }
 
@@ -323,7 +360,7 @@ h3 {
 .safe > div {
   background: var(--sheet);
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 18px 20px;
 }
 
@@ -345,14 +382,21 @@ h3 {
 .close {
   margin: 8px 0 32px;
   padding: 36px 32px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 12px;
+  background: var(--close-bg);
+  color: var(--close-ink);
+  border-radius: 20px;
 }
 
 .close h2 {
   margin-top: 0;
   max-width: 16em;
+  color: var(--close-ink);
+}
+
+.close .btn--primary {
+  background: var(--close-btn);
+  border-color: var(--close-btn);
+  color: var(--close-btn-ink);
 }
 
 .close p {
@@ -361,7 +405,7 @@ h3 {
 }
 
 .close .btn--primary:hover {
-  color: var(--accent-ink);
+  color: var(--close-btn-ink);
 }
 
 .steps {
@@ -386,7 +430,7 @@ h3 {
 .steps li::before {
   content: counter(step);
   display: block;
-  font: 500 13px/1 var(--mono);
+  font: 700 13px/1 var(--sans);
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -448,6 +492,19 @@ h3 {
 
   .close {
     padding: 28px 20px;
+  }
+
+  .hero-truck img {
+    width: min(100%, 340px);
+    margin-bottom: 20px;
+  }
+
+  .brand img {
+    height: 34px;
+  }
+
+  .brand span {
+    font-size: 23px;
   }
 
   .top-cta {
