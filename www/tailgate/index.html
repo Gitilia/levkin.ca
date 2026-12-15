@@ -24,7 +24,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" crossorigin href="/assets/tailgate-DulFAxtP.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("tailgate-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" crossorigin href="/assets/tailgate-DNE43-yZ.css">
     <script defer src="https://stats.levkin.ca/script.js" data-website-id="2a3bc7b2-b827-4770-8b31-c94016667734"></script>
   </head>
 <body>
@@ -32,22 +40,23 @@
 
   <header class="top">
     <a class="brand" href="/" aria-label="Tailgate home">
-      <picture>
-        <source srcset="/tailgate/brand/gator-dark.svg" media="(prefers-color-scheme: dark)" />
-        <img src="/tailgate/brand/gator.svg" alt="" width="35" height="40" />
-      </picture>
+      <img class="theme-light" src="/tailgate/brand/gator.svg" alt="" width="35" height="40" />
+      <img class="theme-dark" src="/tailgate/brand/gator-dark.svg" alt="" width="35" height="40" />
       <span>tailgate</span>
     </a>
-    <a class="top-cta" href="https://cal.levkin.ca/ilia/consult" rel="noopener noreferrer" data-umami-event="Book call" data-umami-event-position="header">Book a 15-minute call</a>
+    <div class="top-actions">
+      <button type="button" class="theme-switch" id="theme-switch">Light</button>
+      <a class="top-cta" href="https://cal.levkin.ca/ilia/consult" rel="noopener noreferrer" data-umami-event="Book call" data-umami-event-position="header">Book a 15-minute call</a>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-text">
-        <picture class="hero-truck">
-          <source srcset="/tailgate/brand/pickup-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/tailgate/brand/pickup.svg" alt="A pickup truck whose lowered tailgate is a gator's tail" width="1119" height="281" />
-        </picture>
+        <div class="hero-truck">
+          <img class="theme-light" src="/tailgate/brand/pickup.svg" alt="A pickup truck whose lowered tailgate is a gator's tail" width="1119" height="281" />
+          <img class="theme-dark" src="/tailgate/brand/pickup-dark.svg" alt="" width="1119" height="281" />
+        </div>
         <p class="eyebrow">Your field app and your books, from your phone</p>
         <h1>Run the office from the truck.</h1>
         <p class="lede">
@@ -261,6 +270,31 @@
   <footer class="foot">
     <p>Tailgate is built and supported by Levkin Inc. · <a href="https://levkin.ca/">levkin.ca</a></p>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-switch");
+      var query = window.matchMedia("(prefers-color-scheme: dark)");
+      function resolved() {
+        var set = document.documentElement.getAttribute("data-theme");
+        if (set === "light" || set === "dark") return set;
+        return query.matches ? "dark" : "light";
+      }
+      function paint() {
+        var dark = resolved() === "dark";
+        btn.textContent = dark ? "Light" : "Dark";
+        btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      btn.addEventListener("click", function () {
+        var next = resolved() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("tailgate-theme", next); } catch (e) {}
+        paint();
+      });
+      query.addEventListener("change", paint);
+      paint();
+    })();
+  </script>
 
   <div class="book-bar">
     <a class="btn btn--primary" href="https://cal.levkin.ca/ilia/consult" rel="noopener noreferrer" data-umami-event="Book call" data-umami-event-position="phone bar">Book a 15-minute call</a>
