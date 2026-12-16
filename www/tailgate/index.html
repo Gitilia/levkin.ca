@@ -33,16 +33,16 @@
     } catch (e) {}
     (function () {
       var variant = null;
-      var match = /[?&]v=(a|b)\b/.exec(location.search);
+      var match = /[?&]v=(a|b|c)\b/.exec(location.search);
       if (match) variant = match[1];
       try {
         if (variant) localStorage.setItem("tailgate-variant", variant);
         else variant = localStorage.getItem("tailgate-variant");
       } catch (e) {}
-      document.documentElement.setAttribute("data-variant", variant === "a" ? "a" : "b");
+      document.documentElement.setAttribute("data-variant", variant === "a" || variant === "c" ? variant : "b");
     })();
   </script>
-  <link rel="stylesheet" crossorigin href="/assets/tailgate-D9fpNo_k.css">
+  <link rel="stylesheet" crossorigin href="/assets/tailgate-BFNrwGEB.css">
     <script defer src="https://stats.levkin.ca/script.js" data-website-id="2a3bc7b2-b827-4770-8b31-c94016667734"></script>
   </head>
 <body>
@@ -79,6 +79,13 @@
           <h1>Run the office from the truck.</h1>
           <p class="lede">
             Quotes, the schedule, and who owes you. Ask in the chat app you already use, and it works in the software you already run: Jobber, Housecall Pro, ServiceTitan, QuickBooks, or Xero.
+          </p>
+        </div>
+        <div class="variant-c">
+          <p class="eyebrow">The office, on your phone</p>
+          <h1>Your company, in your pocket.</h1>
+          <p class="lede">
+            Quote the job in the driveway, book the next visit, and see who owes you, without sitting down at a desk. Ask in the chat app you already use, and it works in the software you already run.
           </p>
         </div>
         <p class="lede strong">Nothing is saved until you say yes.</p>
