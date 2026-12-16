@@ -248,15 +248,18 @@ h3 {
   padding: 24px 0 56px;
 }
 
-.variant-a {
+.variant-a,
+.variant-c {
   display: none;
 }
 
-html[data-variant="a"] .variant-a {
+html[data-variant="a"] .variant-a,
+html[data-variant="c"] .variant-c {
   display: block;
 }
 
-html[data-variant="a"] .variant-b {
+html[data-variant="a"] .variant-b,
+html[data-variant="c"] .variant-b {
   display: none;
 }
 
