@@ -32,14 +32,34 @@
       }
     } catch (e) {}
     (function () {
+      var variants = ["a", "b", "c"];
       var variant = null;
+      var assigned = "link";
       var match = /[?&]v=(a|b|c)\b/.exec(location.search);
       if (match) variant = match[1];
+      var shopMatch = /[?&]s=([a-z0-9-]{1,40})\b/.exec(location.search);
+      var shop = shopMatch ? shopMatch[1] : null;
       try {
-        if (variant) localStorage.setItem("tailgate-variant", variant);
-        else variant = localStorage.getItem("tailgate-variant");
-      } catch (e) {}
-      document.documentElement.setAttribute("data-variant", variant === "a" || variant === "c" ? variant : "b");
+        if (!variant) {
+          variant = localStorage.getItem("tailgate-variant");
+          assigned = "returning";
+        }
+        if (variants.indexOf(variant) === -1) {
+          variant = variants[Math.floor(Math.random() * variants.length)];
+          assigned = "random";
+        }
+        localStorage.setItem("tailgate-variant", variant);
+        if (shop) localStorage.setItem("tailgate-shop", shop);
+        else shop = localStorage.getItem("tailgate-shop");
+      } catch (e) {
+        if (!variant) {
+          variant = variants[Math.floor(Math.random() * variants.length)];
+          assigned = "random";
+        }
+      }
+      document.documentElement.setAttribute("data-variant", variant);
+      document.documentElement.setAttribute("data-assigned", assigned);
+      if (shop) document.documentElement.setAttribute("data-shop", shop);
     })();
   </script>
   <link rel="stylesheet" crossorigin href="/assets/tailgate-BFNrwGEB.css">
@@ -324,14 +344,19 @@
 
   <script>
     (function () {
-      var variant = document.documentElement.getAttribute("data-variant") || "b";
+      var root = document.documentElement;
+      var variant = root.getAttribute("data-variant") || "b";
+      var shop = root.getAttribute("data-shop");
+      var props = { variant: variant, assigned: root.getAttribute("data-assigned") || "link" };
+      if (shop) props.shop = shop;
       document.querySelectorAll("[data-umami-event]").forEach(function (el) {
         el.setAttribute("data-umami-event-variant", variant);
+        if (shop) el.setAttribute("data-umami-event-shop", shop);
       });
       var tries = 0;
       (function report() {
         if (window.umami && typeof window.umami.track === "function") {
-          window.umami.track("Tailgate variant", { variant: variant });
+          window.umami.track("Tailgate variant", props);
         } else if (tries++ < 20) {
           setTimeout(report, 250);
         }
